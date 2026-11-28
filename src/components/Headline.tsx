@@ -46,6 +46,7 @@ export const Headline: React.FC<{
           filter: `blur(${m.blur}px)`,
           transform: `translateY(${m.y}px)`,
           whiteSpace: 'nowrap',
+          textShadow: '0 2px 24px rgba(0,0,0,0.55)',
         }}
       >
         {text}

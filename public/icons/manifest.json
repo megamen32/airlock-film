@@ -1,0 +1,404 @@
+[
+ {
+  "id": "word",
+  "name": "Word",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "excel",
+  "name": "Excel",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "powerpoint",
+  "name": "PowerPoint",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "outlook",
+  "name": "Outlook",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "teams",
+  "name": "Teams",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "onedrive",
+  "name": "OneDrive",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "sharepoint",
+  "name": "SharePoint",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "ok",
+  "name": "Одноклассники",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gslides",
+  "name": "Google Slides",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gsheets",
+  "name": "Google Sheets",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gdocs",
+  "name": "Google Docs",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gmail",
+  "name": "Gmail",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gdrive",
+  "name": "Google Drive",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gcal",
+  "name": "Google Calendar",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gmeet",
+  "name": "Google Meet",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gforms",
+  "name": "Google Forms",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "ganalytics",
+  "name": "Google Analytics",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gsc",
+  "name": "Search Console",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "chrome",
+  "name": "Chrome",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "vk",
+  "name": "ВКонтакте",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "telegram",
+  "name": "Telegram",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "whatsapp",
+  "name": "WhatsApp",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "mailru",
+  "name": "Почта Mail.ru",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "redmine",
+  "name": "Redmine",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "jira",
+  "name": "Jira",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "confluence",
+  "name": "Confluence",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "notion",
+  "name": "Notion",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "slack",
+  "name": "Slack",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "zoom",
+  "name": "Zoom",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "github",
+  "name": "GitHub",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "gitlab",
+  "name": "GitLab",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "figma",
+  "name": "Figma",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "trello",
+  "name": "Trello",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "asana",
+  "name": "Asana",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "airtable",
+  "name": "Airtable",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "dropbox",
+  "name": "Dropbox",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "youtube",
+  "name": "YouTube",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "postgres",
+  "name": "PostgreSQL",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "docker",
+  "name": "Docker",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "grafana",
+  "name": "Grafana",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "hubspot",
+  "name": "HubSpot",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "miro",
+  "name": "Miro",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "openai",
+  "name": "ChatGPT",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "yandexcloud",
+  "name": "Yandex Cloud",
+  "source": "simple-icons",
+  "real": true
+ },
+ {
+  "id": "onec",
+  "name": "1С",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "mts",
+  "name": "МТС",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "sber",
+  "name": "СберБанк",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "bitrix",
+  "name": "Битрикс24",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "amocrm",
+  "name": "amoCRM",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "metrika",
+  "name": "Яндекс Метрика",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "wordstat",
+  "name": "Яндекс Вордстат",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "gtrends",
+  "name": "Google Trends",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "dion",
+  "name": "Dion",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "kontur",
+  "name": "Контур",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "sbis",
+  "name": "СБИС",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "tbank",
+  "name": "Т-Банк",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "ozon",
+  "name": "Ozon",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "wb",
+  "name": "Wildberries",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "avito",
+  "name": "Авито",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "hh",
+  "name": "hh.ru",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "drweb",
+  "name": "Dr.Web",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "astra",
+  "name": "Astra Linux",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "myoffice",
+  "name": "МойОфис",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "yandex",
+  "name": "Яндекс",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "kaspersky",
+  "name": "Kaspersky",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "prices",
+  "name": "Цены конкурентов",
+  "source": "drawn",
+  "real": false
+ },
+ {
+  "id": "rutube",
+  "name": "Rutube",
+  "source": "drawn",
+  "real": false
+ }
+]

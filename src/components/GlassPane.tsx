@@ -13,16 +13,18 @@ export const GlassPane: React.FC<{
   brightness?: number;
   reflect?: number;
   halo?: number;
-}> = ({tex, width, position = [0, 0, 0], rotation = [0, 0, 0], opacity = 1, brightness = 1, reflect = 0.16, halo = 0.12}) => {
+  order?: number;
+}> = ({tex, width, position = [0, 0, 0], rotation = [0, 0, 0], opacity = 1, brightness = 1, reflect = 0.16, halo = 0.12, order}) => {
   const h = width / tex.aspect;
   return (
     <group position={position} rotation={rotation}>
       {halo > 0 ? <Glow position={[0, 0, -0.3]} size={width * 1.5} color="#6F8FB8" opacity={halo * opacity} /> : null}
-      <mesh>
+      <mesh renderOrder={order}>
         <planeGeometry args={[width, h]} />
         <meshBasicMaterial
           map={tex.texture}
           transparent
+          depthTest={order === undefined}
           opacity={opacity}
           color={new Color(brightness, brightness, brightness)}
           toneMapped={false}

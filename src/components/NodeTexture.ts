@@ -1,13 +1,14 @@
 import {CanvasTexture, SRGBColorSpace} from 'three';
+import {iconImage} from './icons';
 
 export type PlateVariant = 'glass' | 'lit' | 'ember' | 'tile' | 'litText';
 
 const cache = new Map<string, CanvasTexture>();
 
 /** Rounded glass plate with label (+ optional sub-caption, optional wrapped lines), baked to a texture. 200px per world unit. */
-export const plateTexture = (label: string[] | string, sub: string | undefined, w: number, h: number, variant: PlateVariant, labelSize?: number) => {
+export const plateTexture = (label: string[] | string, sub: string | undefined, w: number, h: number, variant: PlateVariant, labelSize?: number, icon?: string) => {
   const lines = Array.isArray(label) ? label : [label];
-  const key = [lines.join('\n'), sub, w, h, variant, labelSize].join('|');
+  const key = [lines.join('\n'), sub, w, h, variant, labelSize, icon].join('|');
   let t = cache.get(key);
   if (t) return t;
   const px = 200;
@@ -37,32 +38,41 @@ export const plateTexture = (label: string[] | string, sub: string | undefined, 
     g.fillStyle = sh;
     g.fill();
   }
+  const img = icon && variant !== 'litText' ? iconImage(icon) : undefined;
+  const hasIcon = !!icon && variant !== 'litText' ? true : !!icon;
+  const iconS = H * 0.74;
+  const textX = hasIcon ? H * 0.15 + iconS + H * 0.15 : W / 2;
+  const maxW = hasIcon ? W - textX - H * 0.16 : W * 0.86;
   let size = labelSize ?? (lines.length > 1 ? H * 0.26 : sub ? H * 0.34 : H * 0.4);
   const fam = '"Inter Tight", system-ui, sans-serif';
   // fit the longest line inside the plate
   g.font = `600 ${size}px ${fam}`;
   const widest = Math.max(...lines.map((l) => g.measureText(l).width));
-  if (widest > W * 0.86) size *= (W * 0.86) / widest;
+  if (widest > maxW) size *= maxW / widest;
   g.font = `${textOnly || isLit ? 700 : 600} ${size}px ${fam}`;
   (g as any).letterSpacing = `${-size * 0.01}px`;
   // lit plates are white cards: text is knocked out so the dark backing shows through
   g.globalCompositeOperation = isLit ? 'destination-out' : 'source-over';
   g.fillStyle = variant === 'ember' ? '#FFE0CE' : textOnly ? '#0A1020' : '#FFFFFF';
-  g.textAlign = 'center';
+  g.textAlign = hasIcon ? 'left' : 'center';
   g.textBaseline = 'middle';
   if (lines.length > 1) {
     const lh = size * 1.25;
     const y0 = H / 2 - (lh * (lines.length - 1)) / 2;
-    lines.forEach((l, i) => g.fillText(l, W / 2, y0 + i * lh + size * 0.04));
+    lines.forEach((l, i) => g.fillText(l, textX, y0 + i * lh + size * 0.04));
   } else {
-    g.fillText(lines[0], W / 2, (sub ? H * 0.40 : H / 2) + size * 0.04);
+    g.fillText(lines[0], textX, (sub ? H * 0.40 : H / 2) + size * 0.04);
   }
   if (sub) {
     const ss = H * 0.19;
     g.font = `400 ${ss}px ${fam}`;
     (g as any).letterSpacing = '0px';
     g.fillStyle = textOnly ? 'rgba(40,52,76,0.9)' : isLit ? 'rgba(255,255,255,0.7)' : variant === 'ember' ? 'rgba(255,200,170,0.85)' : 'rgba(190,205,228,0.85)';
-    g.fillText(sub, W / 2, H * 0.72);
+    g.fillText(sub, textX, H * 0.72);
+  }
+  if (img) {
+    g.globalCompositeOperation = 'source-over';
+    g.drawImage(img, H * 0.15, (H - iconS) / 2, iconS, iconS);
   }
   t = new CanvasTexture(c);
   t.colorSpace = SRGBColorSpace;

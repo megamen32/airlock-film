@@ -76,7 +76,8 @@ export const Ring: React.FC = () => {
         />
         <RingPlane time={spin * 1.6} intensity={ringI} form={ringForm} core={smooth(30, 120, f)} />
         <Haze k={smooth(30, 140, f) * (1 + 0.5 * swell)} />
-        <Glow position={[0, 0, 0]} size={0.5} opacity={0.25 * (1 - smooth(0, 40, f))} />
+        <Glow position={[0, 0, 0]} size={0.6 + 3.5 * Math.exp(-f / 14)} opacity={0.25 * (1 - smooth(0, 40, f)) + 0.7 * Math.exp(-f / 12)} />
+        <Glow position={[0, 0, 0]} size={0.3 + 0.8 * Math.exp(-f / 10)} opacity={0.9 * Math.exp(-f / 9)} color="#FFFFFF" />
       </SceneCanvas>
       <Stage>
         <Wordmark from={98} to={190} top={770} sub="Опишите свою работу." subFrom={132} />

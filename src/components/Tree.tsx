@@ -111,6 +111,7 @@ export type PlateProps = {
   tile?: boolean;
   rot?: V3;
   labelSize?: number;
+  icon?: string;
 };
 
 export const Plate: React.FC<PlateProps> = ({
@@ -131,11 +132,12 @@ export const Plate: React.FC<PlateProps> = ({
   tile = false,
   rot = [0, 0, 0],
   labelSize,
+  icon,
 }) => {
-  const tGlass = plateTexture(label, sub, w, h, tile ? 'tile' : 'glass', labelSize);
-  const tLit = plateTexture(label, sub, w, h, 'lit', labelSize);
-  const tDark = plateTexture(label, sub, w, h, 'litText', labelSize);
-  const tEmber = plateTexture(label, sub, w, h, 'ember', labelSize);
+  const tGlass = plateTexture(label, sub, w, h, tile ? 'tile' : 'glass', labelSize, icon);
+  const tLit = plateTexture(label, sub, w, h, 'lit', labelSize, icon);
+  const tDark = plateTexture(label, sub, w, h, 'litText', labelSize, icon);
+  const tEmber = plateTexture(label, sub, w, h, 'ember', labelSize, icon);
   const ctex = useMemo(() => codeTexture(code), [code]);
   const edges = useMemo(() => boxEdges(w + 0.5, h + 0.5, 0.9), [w, h]);
   if (appear <= 0.002) return null;

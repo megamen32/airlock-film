@@ -1,5 +1,6 @@
-import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {useIconsReady} from './components/icons';
 import {useFontReady} from './font';
 import {usePaneTexture} from './components/useImageTexture';
 import {SCENES, smooth} from './style';
@@ -11,10 +12,10 @@ import {Phrase} from './scenes/03-Phrase';
 import {Decompose} from './scenes/04-Decompose';
 import {Assemble} from './scenes/05-Assemble';
 import {Done} from './scenes/06-Done';
-import {TwoMore} from './scenes/07-TwoMore';
+import {Parallel} from './scenes/07-Parallel';
 import {Finale} from './scenes/08-Finale';
 
-const COMPONENTS = [Pain, Ring, Phrase, Decompose, Assemble, Done, TwoMore, Finale];
+const COMPONENTS = [Pain, Ring, Phrase, Decompose, Assemble, Done, Parallel, Finale];
 const PRE = 14;
 const POST = 14;
 
@@ -37,13 +38,28 @@ const Layer: React.FC<{i: number}> = ({i}) => {
   );
 };
 
+/** The score is optional while iterating: the film still renders if public/audio/score.wav is not there yet. */
+const useHasScore = () => {
+  const [has, setHas] = useState(false);
+  useEffect(() => {
+    const h = delayRender('score probe');
+    fetch(staticFile('audio/score.wav'), {method: 'HEAD'})
+      .then((r) => setHas(r.ok))
+      .catch(() => setHas(false))
+      .finally(() => continueRender(h));
+  }, []);
+  return has;
+};
+
 export const Film: React.FC = () => {
   const frame = useCurrentFrame();
   const ready = useFontReady();
-  const t1 = usePaneTexture('ui/workspace.png');
-  const t2 = usePaneTexture('ui/chat.png');
-  const t3 = usePaneTexture('ui/app.png');
-  if (!ready || !t1 || !t2 || !t3) return <AbsoluteFill style={{background: '#000'}} />;
+  const icons = useIconsReady();
+  const hasScore = useHasScore();
+  const t1 = usePaneTexture('ui/web-metrika.png');
+  const t2 = usePaneTexture('ui/web-trends.png');
+  const t3 = usePaneTexture('ui/web-wordstat.png');
+  if (!ready || !icons || !t1 || !t2 || !t3) return <AbsoluteFill style={{background: '#000'}} />;
   // final fade to black over the last 30 frames
   const endFade = 1 - smooth(2970, 3000, frame);
   return (
@@ -62,11 +78,11 @@ export const Film: React.FC = () => {
         <Flare at={660} strength={1.0} width={11} />
         <Flare at={1440} strength={0.3} width={7} tint="#6F8FB8" />
         <Flare at={1920} strength={0.8} width={9} />
-        <Flare at={2340} strength={0.5} width={8} />
-        <Flare at={2520} strength={0.25} width={6} tint="#6F8FB8" />
+        <Flare at={2340} strength={0.45} width={8} />
         <Flare at={2700} strength={0.7} width={9} />
       </AbsoluteFill>
       <GrainVignette />
+      {hasScore ? <Audio src={staticFile('audio/score.wav')} /> : null}
     </AbsoluteFill>
   );
 };

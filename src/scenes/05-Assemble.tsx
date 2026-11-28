@@ -93,7 +93,7 @@ export const Assemble: React.FC = () => {
               {p < 1 || out > 0 ? (
                 <>
                   {p > 0 && p < 1 ? <Glow position={pos} size={2.2} color="#BFD6FF" opacity={0.35} /> : null}
-                  <Plate tile label={NODES[n].label} w={TILE_W} h={TILE_H} pos={pos} appear={a * out} scale={sc} labelSize={50} lit={p * 0.6} />
+                  <Plate tile icon={NODES[n].icon} label={NODES[n].label} w={TILE_W} h={TILE_H} pos={pos} appear={a * out} scale={sc} labelSize={50} lit={p * 0.6} />
                 </>
               ) : null}
             </React.Fragment>
@@ -111,6 +111,7 @@ export const Assemble: React.FC = () => {
               <Link a={world(ROOT_POS)} b={world(NODE_POS[i])} draw={1} bend={i % 2 ? 0.6 * s : -0.6 * s} flow={0.9} phase={(f * 0.006 + i * 0.125) % 1} />
               <Plate
                 label={n.label}
+                icon={n.icon}
                 sub={n.sub}
                 w={NODE_W}
                 h={NODE_H}
