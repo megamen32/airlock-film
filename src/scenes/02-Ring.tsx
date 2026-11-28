@@ -40,21 +40,21 @@ export const Haze: React.FC<{k: number; y?: number}> = ({k, y = -0.2}) => (
 export const Ring: React.FC = () => {
   const f = useSceneFrame();
   const {height} = useVideoConfig();
-  const t = (f + 270) / 30;
+  const t = (f + 420) / 30;
 
-  const form = prog(f, 0, 150, easeInOut);
-  const ringForm = prog(f, 70, 210, easeInOut);
-  const intensity = 0.35 + 0.65 * prog(f, 60, 190);
-  const swell = Math.exp(-(((f - 150) / 26) ** 2));
+  const form = prog(f, 0, 100, easeInOut);
+  const ringForm = prog(f, 30, 150, easeInOut);
+  const intensity = 0.35 + 0.65 * prog(f, 30, 130);
+  const swell = Math.exp(-(((f - 105) / 20) ** 2));
   const bloom = 0.85 + 0.9 * swell;
-  // camera: slow orbit and dolly, then push through the hole in the last 50 frames
-  const az = Math.sin(f / 330 * Math.PI) * 0.12;
-  const dist = 5.2 - 0.35 * prog(f, 0, 270, (x) => x);
-  const dive = prog(f, 272, 332, (x) => x * x * x);
+  // camera: slow orbit and dolly, then push through the hole in the last 60 frames
+  const az = Math.sin((f / 240) * Math.PI) * 0.12;
+  const dist = 5.2 - 0.35 * prog(f, 0, 240, (x) => x);
+  const dive = prog(f, 192, 254, (x) => x * x * x);
   const elev = 0.58 - dive * 0.5;
-  const camY = Math.sin(elev) * dist * (1 - dive) + (-0.6 * dive);
+  const camY = Math.sin(elev) * dist * (1 - dive) + -0.6 * dive;
   const camR = Math.cos(elev) * dist * (1 - dive * 0.92);
-  const pos: [number, number, number] = [Math.sin(az) * camR, camY + 0.15 * 0, Math.cos(az) * camR];
+  const pos: [number, number, number] = [Math.sin(az) * camR, camY, Math.cos(az) * camR];
   const target: [number, number, number] = [0, -0.8 * (1 - dive) - 2.5 * dive, 0];
   const spin = t * 1.0;
   const ringI = intensity * (1 + 0.6 * swell);
@@ -72,14 +72,14 @@ export const Ring: React.FC = () => {
           spin={spin}
           box={[16, 7, 14]}
           chaos={0.5}
-          alpha={0.85 - 0.5 * smooth(120, 260, f)}
+          alpha={0.85 - 0.5 * smooth(90, 200, f)}
         />
-        <RingPlane time={spin * 1.6} intensity={ringI} form={ringForm} core={smooth(60, 180, f)} />
-        <Haze k={smooth(60, 200, f) * (1 + 0.5 * swell)} />
-        <Glow position={[0, 0, 0]} size={0.5} opacity={0.25 * (1 - smooth(0, 60, f))} />
+        <RingPlane time={spin * 1.6} intensity={ringI} form={ringForm} core={smooth(30, 120, f)} />
+        <Haze k={smooth(30, 140, f) * (1 + 0.5 * swell)} />
+        <Glow position={[0, 0, 0]} size={0.5} opacity={0.25 * (1 - smooth(0, 40, f))} />
       </SceneCanvas>
       <Stage>
-        <Wordmark from={170} to={262} top={770} sub="The infrastructure for autonomous AI." subFrom={230} />
+        <Wordmark from={98} to={190} top={770} sub="Опишите свою работу." subFrom={132} />
       </Stage>
     </AbsoluteFill>
   );

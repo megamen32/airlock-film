@@ -18,14 +18,14 @@ export const Headline: React.FC<{
   left?: number;
   size?: number;
   subSize?: number;
-}> = ({text, sub, from, to, align = 'center', top = 790, left = 160, size: sizeProp = 128, subSize = 36}) => {
+}> = ({text, sub, from, to, align = 'center', top = 790, left = 160, size: sizeProp = 92, subSize = 36}) => {
   let size = sizeProp;
   const f = useSceneFrame();
   const m = textMotion(f, from, to);
   const s = textMotion(f, from + 5, to);
   if (m.opacity <= 0.001 && s.opacity <= 0.001) return null;
   // keep a single line inside the frame: shrink only the long ones
-  const fit = Math.min(size, Math.floor(1720 / (text.length * 0.5)));
+  const fit = Math.min(size, Math.floor(1640 / (text.length * 0.52)));
   size = fit;
   const common: React.CSSProperties =
     align === 'center'
@@ -67,6 +67,39 @@ export const Headline: React.FC<{
           {sub}
         </div>
       ) : null}
+    </div>
+  );
+};
+
+/** A thin sub line (not a headline), same motion. */
+export const SubLine: React.FC<{text: string; from: number; to: number; top?: number; size?: number; color?: string}> = ({
+  text,
+  from,
+  to,
+  top = 800,
+  size = 44,
+  color = C.sub,
+}) => {
+  const f = useSceneFrame();
+  const m = textMotion(f, from, to);
+  if (m.opacity <= 0.001) return null;
+  return (
+    <div style={{position: 'absolute', left: 0, width: 1920, top, textAlign: 'center'}}>
+      <div
+        style={{
+          fontFamily: FONT,
+          fontWeight: 400,
+          fontSize: size,
+          letterSpacing: '-0.005em',
+          color,
+          opacity: m.opacity,
+          filter: `blur(${m.blur}px)`,
+          transform: `translateY(${m.y}px)`,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </div>
     </div>
   );
 };

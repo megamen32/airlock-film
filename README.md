@@ -1,51 +1,62 @@
-# Airlock product film
+# Airlock — фильм о продукте (v2)
 
-100 s, 16:9, 30 fps. Remotion + Three.js (React Three Fiber). The script, timing and visual
-language are in [`SCREENPLAY.md`](./SCREENPLAY.md); this folder implements it exactly.
+100 секунд, 16:9, 30 fps. Remotion + Three.js (React Three Fiber). Весь текст на экране — по-русски
+(латиницей только имя AIRLOCK). Сюжет: боль → фраза → разбор работы → сборка → «Готово».
+Сценарий и тайминги — в [`SCREENPLAY.md`](./SCREENPLAY.md), реализация следует ему кадр в кадр.
 
-- Compositions: `AirlockFilm` (1920x1080, preview) and `AirlockFilm4K` (3840x2160, same film scaled).
-- 3000 frames. Every animation is a pure function of `useCurrentFrame()`; randomness comes from a seeded RNG
-  (`src/rng.ts`), so renders are deterministic.
-- UI shown in the film is cropped from real stand screenshots in `public/ui/` (never redrawn).
-- Voice-over text: `vo.en.txt`. Russian subtitles: `subtitles.ru.srt`.
+- Композиции: `AirlockFilm` (1920×1080) и `AirlockFilm4K` (3840×2160, тот же фильм).
+- 3000 кадров; всё — чистая функция `useCurrentFrame()`, случайность — seeded RNG, рендер детерминирован.
+- Интерфейс в кадре — реальные скриншоты стенда из `public/ui/`.
+- Шрифт Inter Tight (латиница + кириллица) лежит в `public/fonts/`.
+- Необязательный закадровый текст: `vo.ru.txt`.
 
-## Preview
+## Сцены
+
+| # | Сцена | Кадры |
+|---|-------|-------|
+| 1 | Боль: хаос рабочих вещей | 0–420 |
+| 2 | Кольцо и AIRLOCK | 420–660 |
+| 3 | Фраза в поле чата | 660–960 |
+| 4 | Разбор на 8 возможностей | 960–1440 |
+| 5 | Сборка: готовое + дописанное | 1440–1920 |
+| 6 | «Готово.» и рабочее пространство | 1920–2340 |
+| 7 | Ещё две работы | 2340–2700 |
+| 8 | Финал | 2700–3000 |
+
+## Предпросмотр
 
 ```bash
-cd film
 npm install
-npx remotion studio          # pick "AirlockFilm"
-npx remotion still AirlockFilm out/frame-450.png --frame=450
+npx remotion studio                                   # выбрать AirlockFilm
+npx remotion still AirlockFilm out/frame.png --frame=1100
+node scripts/stills.mjs 40 330 1100 2000              # несколько кадров в out/stills/ за один проход
 ```
 
-## Render
+## Рендер
 
 ```bash
-# 1080p preview (about 15 min on 4 CPU cores with software GL, much faster on a Mac with a GPU)
-npx remotion render AirlockFilm out/airlock-film-1080p.mp4 --codec h264 --crf 18 --concurrency 4
+# 1080p (около 15–25 минут на 4 ядрах с программным GL, на Mac с GPU заметно быстрее)
+npx remotion render AirlockFilm out/airlock-film-ru-1080p.mp4 --codec h264 --crf 23 --concurrency 4
 
-# 4K master
-npx remotion render AirlockFilm4K out/airlock-film-4k.mp4 --codec h264 --crf 16
+# 4K
+npx remotion render AirlockFilm4K out/airlock-film-ru-4k.mp4 --codec h264 --crf 16
 ```
 
-4K is best rendered on the Mac: Chrome uses the GPU for WebGL there, a Linux box without a GPU
-renders through software GL and 4K takes several times longer than 1080p.
+4K лучше рендерить на Mac: там WebGL идёт через GPU, на Linux без GPU — программный GL в несколько раз медленнее.
 
-## Headless notes
+## Заметки по окружению
 
-- `remotion.config.ts` uses `angle` (software GL) and falls back to a locally installed Chromium
-  (`/opt/pw-browsers/...`) when Remotion's own browser download is not available. Override with `REMOTION_BROWSER=/path/to/chrome`.
-- Bloom is done with the `postprocessing` library (`src/components/Post.tsx`), driven manually because
-  `@react-three/postprocessing`'s composer does not paint under Remotion's frame-stepped R3F loop in headless Chromium.
-- Inter Tight is bundled in `public/fonts/` (variable woff2, from `@fontsource-variable/inter-tight`) instead of being
-  fetched from Google Fonts at render time.
+- `remotion.config.ts` использует `angle` (программный GL) и локальный Chromium из `/opt/pw-browsers/...`,
+  если встроенный браузер Remotion недоступен. Свой браузер: `REMOTION_BROWSER=/path/to/chrome`.
+- Bloom сделан библиотекой `postprocessing` (`src/components/Post.tsx`) и запускается вручную:
+  `@react-three/postprocessing` в headless Chromium под Remotion рисует чёрный кадр.
 
-## Layout
+## Структура
 
 ```
-src/style.ts            tokens: colours, easing cubic-bezier(0.16,1,0.3,1), text motion, scene table
-src/Film.tsx            sequences, light flares between scenes, grain + vignette
-src/scenes/01..07-*.tsx one component per screenplay scene
-src/components/         Headline (text in/out motion), GlassPane (screenshots in 3D), RingPlane (the Ring shader),
-                        ParticleField, Constellation, HexMembrane, Post (bloom) ...
+src/style.ts            токены: цвета, easing cubic-bezier(0.16,1,0.3,1), движение текста, таблица сцен
+src/Film.tsx            Sequence-ы, вспышки между сценами, зерно и виньетка
+src/scenes/01..08-*.tsx по файлу на сцену сценария
+src/components/         Headline, PhraseField (поле чата), Tree (узлы и связи), GlassPane (скриншоты в 3D),
+                        RingPlane (шейдер кольца), ParticleField, Post (bloom) ...
 ```

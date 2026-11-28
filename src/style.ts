@@ -30,13 +30,14 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Scene table (global frames). Each scene is its own Sequence. */
 export const SCENES = [
-  {id: 'noise', from: 0, dur: 270},
-  {id: 'ring', from: 270, dur: 330},
-  {id: 'stack', from: 600, dur: 660},
-  {id: 'product', from: 1260, dur: 600},
-  {id: 'autonomy', from: 1860, dur: 540},
-  {id: 'infra', from: 2400, dur: 360},
-  {id: 'finale', from: 2760, dur: 240},
+  {id: 'pain', from: 0, dur: 420},
+  {id: 'ring', from: 420, dur: 240},
+  {id: 'phrase', from: 660, dur: 300},
+  {id: 'decompose', from: 960, dur: 480},
+  {id: 'assemble', from: 1440, dur: 480},
+  {id: 'done', from: 1920, dur: 420},
+  {id: 'twomore', from: 2340, dur: 360},
+  {id: 'finale', from: 2700, dur: 300},
 ] as const;
 
 /** Text motion: in 22 frames, out 14 frames. */
