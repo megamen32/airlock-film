@@ -18,14 +18,14 @@ export const Headline: React.FC<{
   left?: number;
   size?: number;
   subSize?: number;
-}> = ({text, sub, from, to, align = 'center', top = 790, left = 160, size: sizeProp = 92, subSize = 36}) => {
+}> = ({text, sub, from, to, align = 'center', top = 790, left = 160, size: sizeProp = 74, subSize = 36}) => {
   let size = sizeProp;
   const f = useSceneFrame();
   const m = textMotion(f, from, to);
   const s = textMotion(f, from + 5, to);
   if (m.opacity <= 0.001 && s.opacity <= 0.001) return null;
   // keep a single line inside the frame: shrink only the long ones
-  const fit = Math.min(size, Math.floor(1640 / (text.length * 0.52)));
+  const fit = text.includes('\n') ? size : Math.min(size, Math.floor(1840 / (Math.max(...text.split('\n').map(line => line.length)) * 0.52)));
   size = fit;
   const common: React.CSSProperties =
     align === 'center'
@@ -45,7 +45,7 @@ export const Headline: React.FC<{
           opacity: m.opacity,
           filter: `blur(${m.blur}px)`,
           transform: `translateY(${m.y}px)`,
-          whiteSpace: 'nowrap',
+          whiteSpace: 'pre',
           textShadow: '0 2px 24px rgba(0,0,0,0.55)',
         }}
       >
@@ -96,7 +96,7 @@ export const SubLine: React.FC<{text: string; from: number; to: number; top?: nu
           opacity: m.opacity,
           filter: `blur(${m.blur}px)`,
           transform: `translateY(${m.y}px)`,
-          whiteSpace: 'nowrap',
+          whiteSpace: 'pre',
         }}
       >
         {text}

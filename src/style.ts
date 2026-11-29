@@ -1,7 +1,7 @@
 import {Easing, interpolate} from 'remotion';
 
 export const FPS = 30;
-export const TOTAL = 3000;
+export const TOTAL = 4500;
 
 export const C = {
   black: '#000000',
@@ -32,14 +32,12 @@ export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Scene table (global frames). Each scene is its own Sequence. */
 export const SCENES = [
-  {id: 'pain', from: 0, dur: 420},
-  {id: 'ring', from: 420, dur: 240},
-  {id: 'phrase', from: 660, dur: 300},
-  {id: 'decompose', from: 960, dur: 480},
-  {id: 'assemble', from: 1440, dur: 480},
-  {id: 'done', from: 1920, dur: 420},
-  {id: 'week', from: 2340, dur: 360},
-  {id: 'finale', from: 2700, dur: 300},
+  {id: 'nikita', from: 0, dur: 1140},
+  {id: 'oleg', from: 1140, dur: 360},
+  {id: 'problem', from: 1500, dur: 510},
+  {id: 'airlock', from: 2010, dur: 1230},
+  {id: 'scale', from: 3240, dur: 780},
+  {id: 'finale', from: 4020, dur: 480},
 ] as const;
 
 /** Text motion: in 22 frames, out 14 frames. */

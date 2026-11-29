@@ -2,7 +2,7 @@ import {Config} from '@remotion/cli/config';
 import fs from 'node:fs';
 
 // Software GL so Three.js renders headless on a Linux box without a GPU.
-Config.setChromiumOpenGlRenderer('angle');
+Config.setChromiumOpenGlRenderer('swangle');
 Config.setVideoImageFormat('jpeg');
 Config.setJpegQuality(96);
 Config.setOverwriteOutput(true);

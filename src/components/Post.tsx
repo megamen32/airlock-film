@@ -10,7 +10,7 @@ export const Post: React.FC<{intensity: number; radius: number; threshold: numbe
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const {composer, bloom} = useMemo(() => {
-    const c = new EffectComposer(gl, {frameBufferType: HalfFloatType, multisampling: 4});
+    const c = new EffectComposer(gl, {frameBufferType: HalfFloatType, multisampling: 0});
     c.addPass(new RenderPass(scene, camera));
     const b = new BloomEffect({
       mipmapBlur: true,

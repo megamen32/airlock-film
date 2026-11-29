@@ -33,14 +33,15 @@ export const CameraRig: React.FC<RigState> = ({pos, target, fov = 35, roll = 0})
 export const SceneCanvas: React.FC<{
   children: React.ReactNode;
   bloom?: number;
+  renderScale?: number;
   radius?: number;
   threshold?: number;
-}> = ({children, bloom = 0.8, radius = 0.7, threshold = 0.55}) => {
+}> = ({children, bloom = 0.8, radius = 0.7, threshold = 0.55, renderScale = 1}) => {
   const {width, height} = useVideoConfig();
   return (
     <ThreeCanvas
-      width={width}
-      height={height}
+      width={Math.round(width * renderScale)}
+      height={Math.round(height * renderScale)}
       dpr={1}
       flat
       gl={{antialias: false, alpha: false, toneMapping: NoToneMapping}}

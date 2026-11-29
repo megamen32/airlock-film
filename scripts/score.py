@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Synthesized film score for the Airlock film (100 s, 48 kHz stereo 16-bit).
+"""Synthesized film score for the Airlock film (150 s, 48 kHz stereo 16-bit).
 Run: python3 scripts/score.py   ->  public/audio/score.wav, out/score.png
-Deterministic (seeded). Cue sheet: SCREENPLAY.md section "E · Звук"."""
+Deterministic (seeded). Cue sheet: docs/SCREENPLAY-v6.md."""
 import os, sys
 import numpy as np
 from scipy import signal, io
 from scipy.io import wavfile
 
 SR = 48000
-DUR = 100.0
+DUR = 150.0
 N = int(SR * DUR)
 FPS = 30
 rng = np.random.default_rng(1729)
@@ -200,132 +200,34 @@ def riser(t0, dur, amp):
 A_MIN_PENT = [81, 84, 86, 88, 91, 93, 96]  # A5 C6 D6 E6 G6 A6 C7
 
 
-def cue_pain():
-    # 0-14 s drone + accelerating clock
-    chord(0.0, [33, 40, 45], att=2.5, hold=10.5, rel=1.0, amp=0.50, bright=0.7, send=0.35, spread=0.3,
-          ranks_on=(1, 1, 0, 0))
-    # slow growing tension: a high fifth that fades in
-    chord(3.0, [57, 64], att=7.0, hold=3.5, rel=0.5, amp=0.12, bright=0.5, send=0.5, spread=0.6, ranks_on=(0, 1, 0, 0))
-    t, k = 0.5, 0
-    while t < 13.45:
-        u = t / 13.5
-        tick(t, amp=0.55 + 0.6 * u, tock=(k % 2 == 1), pan=-0.15 if k % 2 == 0 else 0.15)
-        iv = 0.95 * (0.14 / 0.95) ** (u ** 0.9)
-        t += iv
-        k += 1
-
-
-def cue_ring():
-    # 14-22 chord A minor, peak 18.7 with sub boom
-    notes = [21, 33, 40, 45, 48, 52, 57, 60, 64]
-    chord(14.0, notes, att=4.4, hold=1.6, rel=4.5, amp=0.85, bright=0.85, send=0.6, spread=0.55, stagger=0.25)
-    riser(15.0, 3.65, 0.35)
-    boom(18.7, amp=1.0)
-
-
-def cue_phrase():
-    # 22-32 pad + keyboard + whoosh
-    chord(21.6, [45, 52, 59, 60, 64], att=2.5, hold=8.5, rel=3.0, amp=0.28, bright=0.55, send=0.7, spread=0.5,
-          ranks_on=(0, 1, 1, 0))
-    phrase = 'Хочу каждое утро знать, что не так с продажами и что с этим делать'
-    for i, ch in enumerate(phrase):
-        f = 74 + 2 * i
-        t = (660 + f) / FPS
-        rr = np.random.default_rng(100 + i)
-        key_click(t, amp=rr.uniform(0.6, 1.0), low=(ch == ' '), pan=rr.uniform(-0.25, 0.25))
-    send_t = (660 + 236) / FPS
-    key_click(send_t - 0.01, amp=1.3, low=True)
-    whoosh(send_t, 1.3, 300, 7000, 0.7, peak=0.3)
-    ping(send_t + 0.05, mtof(93), 0.5, decay=1.8)
-
-
-def cue_decompose_assemble():
-    # 32-64 pads, pulsing bass, pings, latches
-    chord(31.8, [45, 52, 57, 59, 64], att=3.0, hold=14.5, rel=3.0, amp=0.30, bright=0.6, send=0.65, ranks_on=(0, 1, 1, 0))
-    chord(47.8, [45, 52, 57, 60, 64], att=3.0, hold=14.0, rel=3.0, amp=0.34, bright=0.65, send=0.65, ranks_on=(1, 1, 1, 0))
-    # pulsing bass 2 Hz, grows
-    t0, t1 = 32.0, 64.0
-    beat = 0.5
-    k = 0
-    t = t0
-    while t < t1 - 0.2:
-        u = (t - t0) / (t1 - t0)
-        d = 0.6
-        tb = tt(d)
-        f = 55.0 if (k // 8) % 2 == 0 else 49.0 * 1.0 + 6.0 * 0  # A1 / G1
-        s = (np.sin(2 * np.pi * f * tb) + 0.3 * np.sin(4 * np.pi * f * tb)) * np.exp(-tb / 0.22) * np.minimum(1, tb / 0.01)
-        place(s, t, 0, 0.1, 0.12 + 0.55 * u ** 1.3)
-        t += beat
-        k += 1
-    # pings: decompose 32-48 (~every 0.6 s), assemble 48-64 (~every 0.42 s) with latches
-    t = 32.4
-    while t < 48:
-        f = mtof(A_MIN_PENT[rng.integers(0, len(A_MIN_PENT))])
-        ping(t, f, rng.uniform(0.5, 0.9), pan=rng.uniform(-0.7, 0.7))
-        t += rng.uniform(0.45, 0.8)
-    t = 48.2
-    while t < 63.7:
-        f = mtof(A_MIN_PENT[rng.integers(0, len(A_MIN_PENT))])
-        p = rng.uniform(-0.7, 0.7)
-        ping(t, f, rng.uniform(0.55, 0.95), pan=p)
-        latch(t + 0.12, rng.uniform(0.6, 1.0), pan=p * 0.6)
-        t += rng.uniform(0.32, 0.55)
-
-
-def cue_done():
-    # 64 C major chord, brighter, with sparkle; pad afterwards
-    chord(63.7, [36, 48, 55, 60, 64, 67, 72], att=1.2, hold=4.8, rel=5.5, amp=0.80, bright=1.15, send=0.6, spread=0.6, stagger=0.1)
-    for k, m in enumerate([84, 88, 91, 96, 100]):
-        ping(64.0 + 0.09 * k, mtof(m), 0.7, pan=-0.5 + 0.25 * k, decay=2.0)
-    boom(64.0, amp=0.35, f0=70, f1=38, sweep=0.2, decay=0.7, length=2)
-    chord(69.5, [48, 55, 64, 67, 71], att=3.0, hold=5.0, rel=4.0, amp=0.28, bright=0.6, send=0.7, ranks_on=(0, 1, 1, 0))
-    t = 66.0
-    while t < 77:
-        ping(t, mtof(rng.choice([84, 88, 91, 93, 96])), 0.4, pan=rng.uniform(-0.6, 0.6), decay=2.0)
-        t += rng.uniform(1.4, 2.2)
-
-
-def cue_finale():
-    # 78-90 riser + swelling organ, 90 final chord
-    riser(78.0, 11.75, 0.6)
-    chord(77.5, [29, 41, 48, 53, 57, 60, 64], att=10.5, hold=1.5, rel=0.3, amp=0.55, bright=0.8, send=0.6, stagger=0.2)
-    # heartbeat-like rising pulses
-    for k in range(24):
-        t = 80 + k * 0.4
-        if t > 89.6:
-            break
-        u = (t - 80) / 10
-        boom(t, amp=0.08 + 0.18 * u, f0=70, f1=45, sweep=0.12, decay=0.25, length=0.8)
-    notes = [24, 36, 43, 48, 52, 55, 60, 64, 67, 72, 76]
-    chord(89.8, notes, att=0.7, hold=3.5, rel=7.5, amp=1.0, bright=1.0, send=0.65, spread=0.7, stagger=0.05)
-    boom(90.0, amp=0.9, f0=64, f1=32, sweep=0.4, decay=1.4, length=3.5)
-    for k, m in enumerate([84, 88, 91, 96]):
-        ping(90.1 + 0.15 * k, mtof(m), 0.55, pan=-0.4 + 0.27 * k, decay=2.5)
-
-
-def cue_network():
-    # D'': three ticks as the columns appear, source ignition, accelerating cascade of soft pings, organ accent at f2560
-    for i in range(3):
-        tick((2340 + 6 + 10 * i + 4) / FPS, amp=0.9, tock=(i == 1), pan=-0.5 + 0.5 * i)
-    t0 = (2340 + 206) / FPS
-    boom(t0, amp=0.28, f0=80, f1=44, sweep=0.15, decay=0.6, length=1.6)
-    ping(t0, mtof(84), 0.7, decay=2.0)
-    n = 40
-    for k in range(n):
-        u = k / (n - 1)
-        t = t0 + 0.12 + 4.0 * (u ** 1.7)
-        ping(t, mtof(A_MIN_PENT[(k * 3 + (k // 7)) % len(A_MIN_PENT)]), 0.28 + 0.4 * u, pan=np.sin(k * 2.399) * 0.7, decay=1.2)
-    chord(2560 / FPS - 0.05, [45, 52, 57, 64], att=0.18, hold=0.5, rel=1.2, amp=0.42, bright=0.9, send=0.6, spread=0.5)
-
-
-cue_pain()
-cue_ring()
-cue_phrase()
-cue_decompose_assemble()
-cue_done()
-cue_finale()
-cue_network()
-
+# Low-register beds leave the centre of the stereo field free for narration.
+for start, notes, hold in [(0,[38,45,52],21), (24,[36,43,50],21),
+                           (50,[32,39,45,46],4), (73,[38,45,52],14),
+                           (91,[36,43,50],12), (108,[38,45,52],21)]:
+    chord(start, notes, 4, hold, 4, .28, .48, ranks_on=(1,1,0,0))
+chord(54,[29,36,42],8,1,2,.36,.45)
+for i, frame in enumerate([120,180,240,330,360,420,460,500,520,556,596,630,660,700]):
+    ping(frame/FPS, mtof([74,78,81][i%3]), .52, decay=.65)
+for frame in range(1260,1440,4):
+    key_click(frame/FPS,.75,pan=.28)
+riser(67,3,.34)
+chord(70,[26,38,45,50,57,62],.35,2.3,5,.66,.72)
+boom(70,.92)
+for i,ch in enumerate('Что не так с автомобилем? Подготовь отчёт'):
+    key_click((2570+2*i)/FPS,.72,low=ch==' ')
+whoosh(2668/FPS,.6,280,3600,.44)
+ping(2690/FPS,mtof(86),.92)
+t=108
+k=0
+while t<134:
+    u=(t-108)/26
+    boom(t,.16+.20*u,68,44,.12,.25,.8)
+    ping(t,mtof(A_MIN_PENT[k%7]),.35+.25*u,pan=.55*np.sin(k*2.4),decay=.65)
+    t+=1.65-1.25*u
+    k+=1
+chord(133,[33,40,45],4,.8,1,.32,.5)
+chord(138,[26,38,45,50,54,62,69],.45,3.8,7,.68,.77)
+boom(138,.52)
 
 # ---------------------------------------------------------------- reverb
 def make_ir(seed, tail=5.2, pre=0.02):
@@ -352,18 +254,18 @@ rev = np.stack([signal.fftconvolve(wetL, irL)[:N], signal.fftconvolve(wetR, irR)
 # cross-feed for width stability
 mix = dry + rev * 0.55
 
-# hard silence 13.5 -> 13.9 (scene cut), 25 ms ramps
+# Silence between the question and the ring, with 25 ms ramps.
 g = np.ones(N, np.float32)
-a, b = int(13.5 * SR), int(13.9 * SR)
+a, b = 65 * SR, 67 * SR
 rmp = int(0.025 * SR)
 g[a:b] = 0
 g[a - rmp:a] = np.linspace(1, 0, rmp)
 g[b:b + rmp] = np.linspace(0, 1, rmp)
 mix *= g
 
-# master: highpass, final fade 95->100
+# Master high-pass and final five-second fade.
 mix = signal.sosfilt(signal.butter(2, 22, 'high', fs=SR, output='sos'), mix, axis=1)
-fa = int(93 * SR)
+fa = int(145 * SR)
 fade = np.ones(N, np.float32)
 fade[fa:] = np.cos(0.5 * np.pi * np.linspace(0, 1, N - fa)) ** 2
 mix *= fade
@@ -408,9 +310,9 @@ os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
 wavfile.write(os.path.join(ROOT, 'public/audio/score.wav'), SR, pcm)
 print(f'samples {pcm.shape[0]} = {pcm.shape[0] / SR:.3f} s  LUFS {final_lufs:.2f}  true-peak {final_tp:.2f} dBFS  sample-peak {20*np.log10(np.abs(out).max()):.2f}')
 
-rms = np.sqrt((out.reshape(2, 100, SR) ** 2).mean(axis=(0, 2)))
+rms = np.sqrt((out.reshape(2, int(DUR), SR) ** 2).mean(axis=(0, 2)))
 print('RMS dBFS per second:')
-for s in range(0, 100, 10):
+for s in range(0, int(DUR), 10):
     print(f'{s:3d}s: ' + ' '.join(f'{20*np.log10(v+1e-9):6.1f}' for v in rms[s:s + 10]))
 
 # ---------------------------------------------------------------- plot
@@ -429,11 +331,11 @@ try:
     ax[1].set_yscale('symlog', linthresh=200)
     ax[1].set_ylim(20, 12000)
     ax[1].set_xlabel('s')
-    for x, lab in [(14, 'ring'), (18.7, 'boom'), (22, 'phrase'), (29.87, 'send'), (32, 'decomp'), (48, 'assem'), (64, 'done'), (78, 'riser'), (90, 'finale')]:
+    for x, lab in [(38,'oleg'),(50,'problem'),(67,'ring'),(84,'chat'),(108,'scale'),(138,'finale')]:
         for a_ in ax:
             a_.axvline(x, color='r', lw=0.6)
         ax[0].text(x, 0.85, lab, color='r', fontsize=8)
-    ax[0].set_xticks(range(0, 101, 5))
+    ax[0].set_xticks(range(0, int(DUR)+1, 5))
     plt.tight_layout()
     plt.savefig(os.path.join(ROOT, 'out/score.png'), dpi=80)
 except Exception as e:
