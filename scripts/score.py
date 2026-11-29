@@ -303,12 +303,28 @@ def cue_finale():
         ping(90.1 + 0.15 * k, mtof(m), 0.55, pan=-0.4 + 0.27 * k, decay=2.5)
 
 
+def cue_network():
+    # D'': three ticks as the columns appear, source ignition, accelerating cascade of soft pings, organ accent at f2560
+    for i in range(3):
+        tick((2340 + 6 + 10 * i + 4) / FPS, amp=0.9, tock=(i == 1), pan=-0.5 + 0.5 * i)
+    t0 = (2340 + 206) / FPS
+    boom(t0, amp=0.28, f0=80, f1=44, sweep=0.15, decay=0.6, length=1.6)
+    ping(t0, mtof(84), 0.7, decay=2.0)
+    n = 40
+    for k in range(n):
+        u = k / (n - 1)
+        t = t0 + 0.12 + 4.0 * (u ** 1.7)
+        ping(t, mtof(A_MIN_PENT[(k * 3 + (k // 7)) % len(A_MIN_PENT)]), 0.28 + 0.4 * u, pan=np.sin(k * 2.399) * 0.7, decay=1.2)
+    chord(2560 / FPS - 0.05, [45, 52, 57, 64], att=0.18, hold=0.5, rel=1.2, amp=0.42, bright=0.9, send=0.6, spread=0.5)
+
+
 cue_pain()
 cue_ring()
 cue_phrase()
 cue_decompose_assemble()
 cue_done()
 cue_finale()
+cue_network()
 
 
 # ---------------------------------------------------------------- reverb

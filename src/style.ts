@@ -12,6 +12,8 @@ export const C = {
   sub: '#8A94A6',
 };
 
+export const TAGLINE = 'С одного рабочего места — на всю компанию.';
+
 export const FONT = '"Inter Tight", "Inter", system-ui, sans-serif';
 
 /** cubic-bezier(0.16, 1, 0.3, 1): the one easing of the film. */
@@ -36,7 +38,7 @@ export const SCENES = [
   {id: 'decompose', from: 960, dur: 480},
   {id: 'assemble', from: 1440, dur: 480},
   {id: 'done', from: 1920, dur: 420},
-  {id: 'twomore', from: 2340, dur: 360},
+  {id: 'week', from: 2340, dur: 360},
   {id: 'finale', from: 2700, dur: 300},
 ] as const;
 

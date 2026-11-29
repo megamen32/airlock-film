@@ -12,10 +12,10 @@ import {Phrase} from './scenes/03-Phrase';
 import {Decompose} from './scenes/04-Decompose';
 import {Assemble} from './scenes/05-Assemble';
 import {Done} from './scenes/06-Done';
-import {Parallel} from './scenes/07-Parallel';
+import {Network} from './scenes/07-Network';
 import {Finale} from './scenes/08-Finale';
 
-const COMPONENTS = [Pain, Ring, Phrase, Decompose, Assemble, Done, Parallel, Finale];
+const COMPONENTS = [Pain, Ring, Phrase, Decompose, Assemble, Done, Network, Finale];
 const PRE = 14;
 const POST = 14;
 

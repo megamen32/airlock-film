@@ -8,6 +8,7 @@ import type {V3} from '../components/Tree';
 import {Stage, useSceneFrame} from '../components/SceneContext';
 import {Wordmark} from '../components/Wordmark';
 import {Headline} from '../components/Headline';
+import {CompanyNet, NetLabels} from '../components/CompanyNet';
 import {Haze} from './02-Ring';
 import {easeInOut, lerp, prog, smooth} from '../style';
 
@@ -50,6 +51,13 @@ export const Finale: React.FC = () => {
         <Haze k={smooth(40, 120, f) * (1.1 + 0.6 * swell)} />
       </SceneCanvas>
       <Stage>
+        {f < 70 ? (
+          <>
+            <CompanyNet f={f + 360} collapse={prog(f, 2, 54, (x) => x)} target={[960, 515]} hideSrcIcon={false} />
+            <NetLabels f={f + 360} collapse={prog(f, 2, 54, (x) => x)} />
+            <div style={{position: 'absolute', left: 960 - 300, top: 515 - 300, width: 600, height: 600, borderRadius: 300, background: 'radial-gradient(circle, rgba(255,255,255,0.95), rgba(190,215,255,0.35) 35%, rgba(0,0,0,0) 70%)', opacity: Math.exp(-(((f - 52) / 7) ** 2)) * 0.9}} />
+          </>
+        ) : null}
         <Headline text="Опишите свою работу." from={80} to={134} top={790} />
         <Headline text="Остальное сделает Airlock." from={146} to={204} top={790} />
         <Wordmark from={206} top={770} />
