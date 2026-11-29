@@ -178,6 +178,9 @@
   font-size: 20px;
 }
 .inspection footer b {
+  padding: 3px 12px;
+  border-radius: 18px;
+  background: #25332f;
   color: #c8e7d7;
   font-weight: 550;
 }
@@ -350,6 +353,10 @@
   font: 13px/1.6 monospace;
   overflow: hidden;
   color: #c4d5e8;
+}
+.code pre {
+  margin: 6px 0 0;
+  font: 12px/1.35 monospace;
 }
 .meter {
   height: 5px;

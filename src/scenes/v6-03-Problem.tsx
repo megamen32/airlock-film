@@ -14,7 +14,7 @@ export function Problem() {
             position: 'absolute',
             left: 1220,
             top: 380,
-            color: '#ff844c',
+            color: '#FF6A2B',
             fontSize: 76,
             opacity: 0.75 + 0.23 * Math.sin(f / 14),
           }}
@@ -28,7 +28,7 @@ export function Problem() {
       <Headline
         from={300}
         to={436}
-        top={433}
+        top={475}
         size={64}
         text={
           'Как дать ИИ-приложение одного сотрудника всей компании —\nбезопасно, внутри вашей инфраструктуры?'

@@ -63,7 +63,7 @@ export function Company({frame}: {frame: number}) {
         <i />
         Единый ИИ-чат
       </div>
-      <div style={{position: 'absolute', right: 128, top: 45, fontSize: 25, color: '#c2d1df'}}>
+      <div style={{position: 'absolute', right: 154, top: 70, fontSize: 30, color: '#c2d1df'}}>
         ИИ-приложений в компании:{' '}
         <b style={{fontVariantNumeric: 'tabular-nums', fontSize: 37}}>{count}</b>
       </div>

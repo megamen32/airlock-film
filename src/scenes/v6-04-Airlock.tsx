@@ -43,7 +43,7 @@ export function Airlock() {
           </div>
           <svg className="stage-svg">
             {f >= 390 && <path d="M1030 312 Q1130 264 1212 301" stroke="#b0c6df99" fill="none" />}
-            <g opacity={prog(f, 170, 225)}>
+            <g opacity={prog(f, 204, 242)}>
               <ContainerCube
                 x={930 + 250 * prog(f, 176, 268)}
                 y={470 - 210 * prog(f, 168, 250)}
@@ -51,6 +51,17 @@ export function Airlock() {
               />
             </g>
           </svg>
+          {f >= 150 && f < 242 && (
+            <div style={{
+              position: 'absolute',
+              left: 960 + 272 * prog(f, 176, 268),
+              top: 590 - 278 * prog(f, 168, 250),
+              opacity: prog(f, 150, 182) * (1 - smooth(204, 242, f)),
+              transform: `translate(-50%, -50%) scale(${0.14 - 0.09 * prog(f, 176, 242)})`,
+            }}>
+              <InspectionApp frame={375} />
+            </div>
+          )}
           {f >= 390 && (
             <div className="orb" style={{top: 242, opacity: prog(f, 390, 426)}}>
               <i />
@@ -140,13 +151,13 @@ export function Airlock() {
         </div>
       )}
       {f < 235 && (
-        <div style={{position: 'absolute', inset: 0, opacity: 1 - smooth(185, 235, f)}}>
-          <BrandRing frame={f} transfer />
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - smooth(150, 216, f)}}>
+          <BrandRing frame={f} />
           <Wordmark from={65} to={145} top={620} />
         </div>
       )}
       {phone && <PhoneChat frame={f - 510} />}
-      <Headline from={0} to={135} top={865} size={64} text="Знакомьтесь — Airlock." />
+      <Headline from={-4} to={135} top={865} size={64} text="Знакомьтесь — Airlock." />
       <Headline
         from={150}
         to={376}

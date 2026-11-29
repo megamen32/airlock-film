@@ -25,7 +25,7 @@ export function Finale() {
           <Company frame={780} />
         </div>
       )}
-      <Wordmark from={52} top={610} />
+      <Wordmark from={78} top={610} />
       <Headline
         from={120}
         to={226}

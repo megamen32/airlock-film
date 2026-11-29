@@ -14,7 +14,7 @@ export function Nikita() {
   return (
     <>
       <div style={{opacity: 1 - zoom}}>
-        <Person name="Никита" opacity={prog(f, 0, 42)} />
+        <Person name="Никита" opacity={prog(f, -3, 42)} />
         <Person name="Даша" x={398} opacity={prog(f, 840, 876)} />
         {f >= 90 && f < 300 && (
           <>
@@ -40,6 +40,7 @@ export function Nikita() {
                   style={{
                     position: 'absolute',
                     width: 65,
+                    filter: 'grayscale(1) brightness(1.3)',
                     left: 1050 + k * (100 + i * 89),
                     top: 440 - k * (150 + i * 29),
                     opacity: k,

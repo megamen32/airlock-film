@@ -60,7 +60,7 @@ export function Person({
       </svg>
       <div
         className={phone ? 'device handset' : 'device notebook'}
-        style={{borderColor: problem ? '#ff8855' : undefined}}
+        style={{borderColor: problem ? '#FF6A2B' : undefined}}
       >
         {phone ? (
           <>
